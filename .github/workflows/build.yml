@@ -1,0 +1,20 @@
+name: Build and Push Docker Image
+
+on:
+  push:
+    branches: ["master"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Log in to Sealos Registry
+        run: echo "${{ secrets.DOCKER_PASSWORD }}" | docker login hub.hzh.sealos.run -u ns-eu2lgfa1 --password-stdin
+      
+      - name: Build Docker image
+        run: docker build -t hub.hzh.sealos.run/ns-eu2lgfa1/ai-interview-assistant:latest .
+      
+      - name: Push Docker image
+        run: docker push hub.hzh.sealos.run/ns-eu2lgfa1/ai-interview-assistant:latest
