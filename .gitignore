@@ -1,0 +1,7 @@
+.env
+# 本机虚拟环境勿提交（减小仓库、避免发版构建异常）
+lib/
+lib64
+bin/
+include/
+pyvenv.cfg
